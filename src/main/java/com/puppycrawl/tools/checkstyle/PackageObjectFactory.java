@@ -834,25 +834,25 @@ public class PackageObjectFactory implements ModuleFactory {
      */
     private static void fillChecksFromSizesPackage() {
         NAME_TO_FULL_MODULE_NAME.put("AnonInnerLengthCheck",
-                BASE_PACKAGE + ".checks.sizes.AnonInnerLengthCheck");
+                BASE_PACKAGE + ".checks.sizes.presentation.AnonInnerLengthCheck");
         NAME_TO_FULL_MODULE_NAME.put("ExecutableStatementCountCheck",
-                BASE_PACKAGE + ".checks.sizes.ExecutableStatementCountCheck");
+                BASE_PACKAGE + ".checks.sizes.presentation.ExecutableStatementCountCheck");
         NAME_TO_FULL_MODULE_NAME.put("FileLengthCheck",
-                BASE_PACKAGE + ".checks.sizes.FileLengthCheck");
+                BASE_PACKAGE + ".checks.sizes.presentation.FileLengthCheck");
         NAME_TO_FULL_MODULE_NAME.put("LambdaBodyLengthCheck",
-                BASE_PACKAGE + ".checks.sizes.LambdaBodyLengthCheck");
+                BASE_PACKAGE + ".checks.sizes.presentation.LambdaBodyLengthCheck");
         NAME_TO_FULL_MODULE_NAME.put("LineLengthCheck",
                 BASE_PACKAGE + ".checks.sizes.LineLengthCheck");
         NAME_TO_FULL_MODULE_NAME.put("MethodCountCheck",
-                BASE_PACKAGE + ".checks.sizes.MethodCountCheck");
+                BASE_PACKAGE + ".checks.sizes.presentation.MethodCountCheck");
         NAME_TO_FULL_MODULE_NAME.put("MethodLengthCheck",
-                BASE_PACKAGE + ".checks.sizes.MethodLengthCheck");
+                BASE_PACKAGE + ".checks.sizes.presentation.MethodLengthCheck");
         NAME_TO_FULL_MODULE_NAME.put("OuterTypeNumberCheck",
-                BASE_PACKAGE + ".checks.sizes.OuterTypeNumberCheck");
+                BASE_PACKAGE + ".checks.sizes.presentation.OuterTypeNumberCheck");
         NAME_TO_FULL_MODULE_NAME.put("ParameterNumberCheck",
                 BASE_PACKAGE + ".checks.sizes.presentation.ParameterNumberCheck");
         NAME_TO_FULL_MODULE_NAME.put("RecordComponentNumberCheck",
-                BASE_PACKAGE + ".checks.sizes.RecordComponentNumberCheck");
+                BASE_PACKAGE + ".checks.sizes.presentation.RecordComponentNumberCheck");
     }
 
     /**

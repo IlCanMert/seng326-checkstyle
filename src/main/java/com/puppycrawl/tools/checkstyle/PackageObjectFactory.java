@@ -742,15 +742,15 @@ public class PackageObjectFactory implements ModuleFactory {
         NAME_TO_FULL_MODULE_NAME.put("BooleanExpressionComplexityCheck",
                 BASE_PACKAGE + ".checks.metrics.presentation.BooleanExpressionComplexityCheck");
         NAME_TO_FULL_MODULE_NAME.put("ClassDataAbstractionCouplingCheck",
-                BASE_PACKAGE + ".checks.metrics.ClassDataAbstractionCouplingCheck");
+                BASE_PACKAGE + ".checks.metrics.presentation.ClassDataAbstractionCouplingCheck");
         NAME_TO_FULL_MODULE_NAME.put("ClassFanOutComplexityCheck",
-                BASE_PACKAGE + ".checks.metrics.ClassFanOutComplexityCheck");
+                BASE_PACKAGE + ".checks.metrics.presentation.ClassFanOutComplexityCheck");
         NAME_TO_FULL_MODULE_NAME.put("CyclomaticComplexityCheck",
                 BASE_PACKAGE + ".checks.metrics.presentation.CyclomaticComplexityCheck");
         NAME_TO_FULL_MODULE_NAME.put("JavaNCSSCheck",
-                BASE_PACKAGE + ".checks.metrics.JavaNCSSCheck");
+                BASE_PACKAGE + ".checks.metrics.presentation.JavaNCSSCheck");
         NAME_TO_FULL_MODULE_NAME.put("NPathComplexityCheck",
-                BASE_PACKAGE + ".checks.metrics.NPathComplexityCheck");
+                BASE_PACKAGE + ".checks.metrics.presentation.NPathComplexityCheck");
     }
 
     /**

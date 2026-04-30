@@ -740,13 +740,13 @@ public class PackageObjectFactory implements ModuleFactory {
      */
     private static void fillChecksFromMetricsPackage() {
         NAME_TO_FULL_MODULE_NAME.put("BooleanExpressionComplexityCheck",
-                BASE_PACKAGE + ".checks.metrics.BooleanExpressionComplexityCheck");
+                BASE_PACKAGE + ".checks.metrics.presentation.BooleanExpressionComplexityCheck");
         NAME_TO_FULL_MODULE_NAME.put("ClassDataAbstractionCouplingCheck",
                 BASE_PACKAGE + ".checks.metrics.ClassDataAbstractionCouplingCheck");
         NAME_TO_FULL_MODULE_NAME.put("ClassFanOutComplexityCheck",
                 BASE_PACKAGE + ".checks.metrics.ClassFanOutComplexityCheck");
         NAME_TO_FULL_MODULE_NAME.put("CyclomaticComplexityCheck",
-                BASE_PACKAGE + ".checks.metrics.CyclomaticComplexityCheck");
+                BASE_PACKAGE + ".checks.metrics.presentation.CyclomaticComplexityCheck");
         NAME_TO_FULL_MODULE_NAME.put("JavaNCSSCheck",
                 BASE_PACKAGE + ".checks.metrics.JavaNCSSCheck");
         NAME_TO_FULL_MODULE_NAME.put("NPathComplexityCheck",
@@ -850,7 +850,7 @@ public class PackageObjectFactory implements ModuleFactory {
         NAME_TO_FULL_MODULE_NAME.put("OuterTypeNumberCheck",
                 BASE_PACKAGE + ".checks.sizes.OuterTypeNumberCheck");
         NAME_TO_FULL_MODULE_NAME.put("ParameterNumberCheck",
-                BASE_PACKAGE + ".checks.sizes.ParameterNumberCheck");
+                BASE_PACKAGE + ".checks.sizes.presentation.ParameterNumberCheck");
         NAME_TO_FULL_MODULE_NAME.put("RecordComponentNumberCheck",
                 BASE_PACKAGE + ".checks.sizes.RecordComponentNumberCheck");
     }

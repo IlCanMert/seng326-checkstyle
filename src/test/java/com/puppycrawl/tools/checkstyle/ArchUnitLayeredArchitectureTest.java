@@ -23,7 +23,6 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 
 import org.junit.jupiter.api.Test;
 
-import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 
 /**
@@ -32,13 +31,11 @@ import com.tngtech.archunit.core.importer.ClassFileImporter;
  */
 public class ArchUnitLayeredArchitectureTest {
 
-    /** Import all classes from the metrics package. */
-    private static final JavaClasses METRICS_CLASSES = new ClassFileImporter()
-        .importPackages("com.puppycrawl.tools.checkstyle.checks.metrics");
+    private static final String METRICS =
+        "com.puppycrawl.tools.checkstyle.checks.metrics";
 
-    /** Import all classes from the sizes package. */
-    private static final JavaClasses SIZES_CLASSES = new ClassFileImporter()
-        .importPackages("com.puppycrawl.tools.checkstyle.checks.sizes");
+    private static final String SIZES =
+        "com.puppycrawl.tools.checkstyle.checks.sizes";
 
     /**
      * Model layer must not depend on Service or Presentation (metrics).
@@ -46,13 +43,12 @@ public class ArchUnitLayeredArchitectureTest {
     @Test
     public void metricsModelShouldNotDependOnServiceOrPresentation() {
         noClasses()
-            .that().resideInAPackage(
-                "com.puppycrawl.tools.checkstyle.checks.metrics.model..")
+            .that().resideInAPackage(METRICS + ".model..")
             .should().dependOnClassesThat().resideInAnyPackage(
-                "com.puppycrawl.tools.checkstyle.checks.metrics.service..",
-                "com.puppycrawl.tools.checkstyle.checks.metrics.presentation.."
+                METRICS + ".service..",
+                METRICS + ".presentation.."
             )
-            .check(METRICS_CLASSES);
+            .check(new ClassFileImporter().importPackages(METRICS));
     }
 
     /**
@@ -61,12 +57,11 @@ public class ArchUnitLayeredArchitectureTest {
     @Test
     public void metricsServiceShouldNotDependOnPresentation() {
         noClasses()
-            .that().resideInAPackage(
-                "com.puppycrawl.tools.checkstyle.checks.metrics.service..")
+            .that().resideInAPackage(METRICS + ".service..")
             .should().dependOnClassesThat().resideInAPackage(
-                "com.puppycrawl.tools.checkstyle.checks.metrics.presentation.."
+                METRICS + ".presentation.."
             )
-            .check(METRICS_CLASSES);
+            .check(new ClassFileImporter().importPackages(METRICS));
     }
 
     /**
@@ -75,13 +70,12 @@ public class ArchUnitLayeredArchitectureTest {
     @Test
     public void sizesModelShouldNotDependOnServiceOrPresentation() {
         noClasses()
-            .that().resideInAPackage(
-                "com.puppycrawl.tools.checkstyle.checks.sizes.model..")
+            .that().resideInAPackage(SIZES + ".model..")
             .should().dependOnClassesThat().resideInAnyPackage(
-                "com.puppycrawl.tools.checkstyle.checks.sizes.service..",
-                "com.puppycrawl.tools.checkstyle.checks.sizes.presentation.."
+                SIZES + ".service..",
+                SIZES + ".presentation.."
             )
-            .check(SIZES_CLASSES);
+            .check(new ClassFileImporter().importPackages(SIZES));
     }
 
     /**
@@ -90,42 +84,37 @@ public class ArchUnitLayeredArchitectureTest {
     @Test
     public void sizesServiceShouldNotDependOnPresentation() {
         noClasses()
-            .that().resideInAPackage(
-                "com.puppycrawl.tools.checkstyle.checks.sizes.service..")
+            .that().resideInAPackage(SIZES + ".service..")
             .should().dependOnClassesThat().resideInAPackage(
-                "com.puppycrawl.tools.checkstyle.checks.sizes.presentation.."
+                SIZES + ".presentation.."
             )
-            .check(SIZES_CLASSES);
+            .check(new ClassFileImporter().importPackages(SIZES));
     }
 
     /**
-     * Presentation layer must not be accessed by Service layer (metrics).
-     * Confirms one-way dependency direction.
+     * Presentation must not be accessed by Service layer (metrics).
      */
     @Test
     public void metricsServiceMustNotBeAccessedFromPresentation() {
         noClasses()
-            .that().resideInAPackage(
-                "com.puppycrawl.tools.checkstyle.checks.metrics.service..")
+            .that().resideInAPackage(METRICS + ".service..")
             .should().dependOnClassesThat().resideInAPackage(
-                "com.puppycrawl.tools.checkstyle.checks.metrics.presentation.."
+                METRICS + ".presentation.."
             )
-            .check(METRICS_CLASSES);
+            .check(new ClassFileImporter().importPackages(METRICS));
     }
 
     /**
-     * Presentation layer must not be accessed by Service layer (sizes).
-     * Confirms one-way dependency direction.
+     * Presentation must not be accessed by Service layer (sizes).
      */
     @Test
     public void sizesServiceMustNotBeAccessedFromPresentation() {
         noClasses()
-            .that().resideInAPackage(
-                "com.puppycrawl.tools.checkstyle.checks.sizes.service..")
+            .that().resideInAPackage(SIZES + ".service..")
             .should().dependOnClassesThat().resideInAPackage(
-                "com.puppycrawl.tools.checkstyle.checks.sizes.presentation.."
+                SIZES + ".presentation.."
             )
-            .check(SIZES_CLASSES);
+            .check(new ClassFileImporter().importPackages(SIZES));
     }
 
 }

@@ -1,80 +1,59 @@
 workspace "Checkstyle 13.2.0 - Strict Layered Architecture" {
 
-    model {
-        developer = person "Developer" "Runs Checkstyle to analyze Java source code."
+  model {
+    developer = person "Developer" "Runs Checkstyle."
 
-        checkstyle = softwareSystem "Checkstyle 13.2.0" "Static code analysis tool for Java." {
+    checkstyle = softwareSystem "Checkstyle 13.2.0" {
 
-            unchanged = container "Original Checkstyle" "Unchanged components of the system." {
-                treeWalker = component "TreeWalker" "Walks the AST and delegates to checks."
-                abstractCheck = component "AbstractCheck" "Base class for all checks."
-                packageFactory = component "PackageObjectFactory" "Creates check instances by name."
-                otherChecks = component "Other Checks" "coding, naming, whitespace, etc. (unchanged)"
-            }
+      unchanged = container "Original Checkstyle" {
+        treeWalker = component "TreeWalker"
+        abstractCheck = component "AbstractCheck"
+        packageFactory = component "PackageObjectFactory"
+        otherChecks = component "Other Checks (unchanged)"
+      }
 
-            refactoredSlice = container "Refactored Slice (Strict Layered)" "Metrics and Size Violations checks refactored into 3 layers." {
-
-                presentation = component "Presentation Layer" "Handles token visiting and violation reporting. Calls Service layer only." {
-                    tags "Presentation"
-                }
-
-                service = component "Service Layer" "Contains business logic and calculations. Depends on Model layer only." {
-                    tags "Service"
-                }
-
-                model = component "Model Layer" "Pure data holders (MetricResult, SizeResult). No dependencies." {
-                    tags "Model"
-                }
-            }
+      refactoredSlice = container "Refactored Slice" {
+        presentation = component "Presentation Layer" {
+          tags "Presentation"
         }
-
-        javaFile = element "Java Source File" "The .java file being analyzed."
-        configFile = element "Config File" "metrics-config.xml"
-
-        developer -> checkstyle "runs"
-        checkstyle -> javaFile "analyzes"
-        checkstyle -> configFile "reads"
-
-        presentation -> service "calls"
-        service -> model "creates/uses"
-        presentation -> abstractCheck "extends"
-        presentation -> treeWalker "registered via PackageObjectFactory"
+        service = component "Service Layer" {
+          tags "Service"
+        }
+        model = component "Model Layer" {
+          tags "Model"
+        }
+      }
     }
 
-    views {
-        systemContext checkstyle "SystemContext" {
-            include *
-            autolayout lr
-        }
+    developer -> checkstyle "runs"
+    presentation -> service "calls"
+    service -> model "creates"
+    presentation -> abstractCheck "extends"
+  }
 
-        container checkstyle "Containers" {
-            include *
-            autolayout lr
-        }
-
-        component refactoredSlice "RefactoredSliceComponents" {
-            include *
-            autolayout tb
-        }
-
-        styles {
-            element "Presentation" {
-                background "#fff2cc"
-                color "#000000"
-            }
-            element "Service" {
-                background "#d5e8d4"
-                color "#000000"
-            }
-            element "Model" {
-                background "#f8cecc"
-                color "#000000"
-            }
-            element "Person" {
-                shape Person
-                background "#08427b"
-                color "#ffffff"
-            }
-        }
+  views {
+    systemContext checkstyle "SystemContext" {
+      include *
+      autolayout lr
     }
+    container checkstyle "Containers" {
+      include *
+      autolayout lr
+    }
+    component refactoredSlice "RefactoredSlice" {
+      include *
+      autolayout tb
+    }
+    styles {
+      element "Presentation" {
+        background "#fff2cc"
+      }
+      element "Service" {
+        background "#d5e8d4"
+      }
+      element "Model" {
+        background "#f8cecc"
+      }
+    }
+  }
 }

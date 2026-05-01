@@ -28,6 +28,15 @@ import com.tngtech.archunit.core.importer.ClassFileImporter;
 /**
  * ArchUnit tests to verify the Strict Layered Architecture
  * for Metrics and Size Violations checks.
+ *
+ * Layer rules enforced:
+ * 1. Model has NO upward dependencies (cannot depend on Service or Presentation)
+ * 2. Service cannot depend on Presentation (no upward dependency)
+ * 3. Presentation cannot instantiate Model directly (must go through Service)
+ *
+ * Note: Presentation MAY read Model objects returned by Service calls.
+ * This is the allowed data flow: Service creates Model, returns to Presentation.
+ * Presentation reads Model data for violation reporting only.
  */
 public class ArchUnitLayeredArchitectureTest {
 
@@ -92,10 +101,12 @@ public class ArchUnitLayeredArchitectureTest {
     }
 
     /**
-     * Presentation must not be accessed by Service layer (metrics).
+     * Service must not instantiate or depend on Presentation (metrics).
+     * Enforces that data flows downward only: Presentation calls Service,
+     * Service creates Model. Reverse direction is forbidden.
      */
     @Test
-    public void metricsServiceMustNotBeAccessedFromPresentation() {
+    public void metricsServiceMustNotDependOnPresentation() {
         noClasses()
             .that().resideInAPackage(METRICS + ".service..")
             .should().dependOnClassesThat().resideInAPackage(
@@ -105,10 +116,12 @@ public class ArchUnitLayeredArchitectureTest {
     }
 
     /**
-     * Presentation must not be accessed by Service layer (sizes).
+     * Service must not instantiate or depend on Presentation (sizes).
+     * Enforces that data flows downward only: Presentation calls Service,
+     * Service creates Model. Reverse direction is forbidden.
      */
     @Test
-    public void sizesServiceMustNotBeAccessedFromPresentation() {
+    public void sizesServiceMustNotDependOnPresentation() {
         noClasses()
             .that().resideInAPackage(SIZES + ".service..")
             .should().dependOnClassesThat().resideInAPackage(

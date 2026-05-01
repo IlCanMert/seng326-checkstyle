@@ -1,0 +1,7 @@
+jqassistant:
+  rules:
+    rule-directories:
+      - jqassistant
+  analyze:
+    groups:
+      - layered:Default

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jqassistant-rules xmlns="http://schema.jqassistant.com/rule/v2.2">
+
+    <group id="layered:Default">
+        <includeConcept refId="layered:PresentationLayer"/>
+        <includeConcept refId="layered:ServiceLayer"/>
+        <includeConcept refId="layered:ModelLayer"/>
+        <includeConstraint refId="layered:ServiceMustNotDependOnPresentation"/>
+        <includeConstraint refId="layered:ModelMustNotDependOnServiceOrPresentation"/>
+    </group>
+
+    <concept id="layered:PresentationLayer">
+        <description>Identifies classes in the presentation layer</description>
+        <cypher><![CDATA[
+            MATCH (t:Type)
+            WHERE t.fqn CONTAINS '.checks.metrics.presentation'
+               OR t.fqn CONTAINS '.checks.sizes.presentation'
+            SET t:PresentationLayer
+            RETURN t.fqn AS PresentationClass
+            ORDER BY t.fqn
+        ]]></cypher>
+    </concept>
+
+    <concept id="layered:ServiceLayer">
+        <description>Identifies classes in the service layer</description>
+        <cypher><![CDATA[
+            MATCH (t:Type)
+            WHERE t.fqn CONTAINS '.checks.metrics.service'
+               OR t.fqn CONTAINS '.checks.sizes.service'
+            SET t:ServiceLayer
+            RETURN t.fqn AS ServiceClass
+            ORDER BY t.fqn
+        ]]></cypher>
+    </concept>
+
+    <concept id="layered:ModelLayer">
+        <description>Identifies classes in the model layer</description>
+        <cypher><![CDATA[
+            MATCH (t:Type)
+            WHERE t.fqn CONTAINS '.checks.metrics.model'
+               OR t.fqn CONTAINS '.checks.sizes.model'
+            SET t:ModelLayer
+            RETURN t.fqn AS ModelClass
+            ORDER BY t.fqn
+        ]]></cypher>
+    </concept>
+
+    <constraint id="layered:ServiceMustNotDependOnPresentation">
+        <requiresConcept refId="layered:ServiceLayer"/>
+        <requiresConcept refId="layered:PresentationLayer"/>
+        <description>Service layer must not depend on Presentation layer</description>
+        <cypher><![CDATA[
+            MATCH (s:ServiceLayer)-[:DEPENDS_ON]->(p:PresentationLayer)
+            RETURN s.fqn AS ServiceClass, p.fqn AS PresentationClass
+        ]]></cypher>
+    </constraint>
+
+    <constraint id="layered:ModelMustNotDependOnServiceOrPresentation">
+        <requiresConcept refId="layered:ModelLayer"/>
+        <requiresConcept refId="layered:ServiceLayer"/>
+        <requiresConcept refId="layered:PresentationLayer"/>
+        <description>Model layer must not depend on Service or Presentation layer</description>
+        <cypher><![CDATA[
+            MATCH (m:ModelLayer)-[:DEPENDS_ON]->(other)
+            WHERE other:ServiceLayer OR other:PresentationLayer
+            RETURN m.fqn AS ModelClass, other.fqn AS IllegalDependency
+        ]]></cypher>
+    </constraint>
+
+</jqassistant-rules>

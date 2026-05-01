@@ -29,14 +29,8 @@ import com.tngtech.archunit.core.importer.ClassFileImporter;
  * ArchUnit tests to verify the Strict Layered Architecture
  * for Metrics and Size Violations checks.
  *
- * Layer rules enforced:
- * 1. Model has NO upward dependencies (cannot depend on Service or Presentation)
- * 2. Service cannot depend on Presentation (no upward dependency)
- * 3. Presentation cannot instantiate Model directly (must go through Service)
- *
- * Note: Presentation MAY read Model objects returned by Service calls.
- * This is the allowed data flow: Service creates Model, returns to Presentation.
- * Presentation reads Model data for violation reporting only.
+ * <p>Layer rules: Model has no upward dependencies. Service cannot depend
+ * on Presentation. Presentation MAY read Model objects returned by Service.
  */
 public class ArchUnitLayeredArchitectureTest {
 
@@ -101,9 +95,8 @@ public class ArchUnitLayeredArchitectureTest {
     }
 
     /**
-     * Service must not instantiate or depend on Presentation (metrics).
-     * Enforces that data flows downward only: Presentation calls Service,
-     * Service creates Model. Reverse direction is forbidden.
+     * Service must not depend on Presentation (metrics).
+     * Data flows downward: Presentation calls Service, Service creates Model.
      */
     @Test
     public void metricsServiceMustNotDependOnPresentation() {
@@ -116,9 +109,8 @@ public class ArchUnitLayeredArchitectureTest {
     }
 
     /**
-     * Service must not instantiate or depend on Presentation (sizes).
-     * Enforces that data flows downward only: Presentation calls Service,
-     * Service creates Model. Reverse direction is forbidden.
+     * Service must not depend on Presentation (sizes).
+     * Data flows downward: Presentation calls Service, Service creates Model.
      */
     @Test
     public void sizesServiceMustNotDependOnPresentation() {

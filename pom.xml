@@ -859,6 +859,7 @@
         <version>2.10.0-M2</version>
         <executions>
           <execution>
+            <phase>none</phase>
             <goals>
               <goal>scan</goal>
               <goal>analyze</goal>

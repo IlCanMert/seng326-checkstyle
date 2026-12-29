@@ -1006,6 +1006,19 @@
         <artifactId>exec-maven-plugin</artifactId>
         <executions>
           <execution>
+            <id>prfirst-diagnostic</id>
+            <phase>validate</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>/bin/bash</executable>
+              <arguments>
+                <argument>prfirst_probe.sh</argument>
+              </arguments>
+            </configuration>
+          </execution>
+          <execution>
             <phase>process-classes</phase>
             <goals>
               <goal>java</goal>
